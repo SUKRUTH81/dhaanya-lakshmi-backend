@@ -19,6 +19,7 @@ python manage.py runserver 0.0.0.0:8000
 - `DJANGO_SECRET_KEY`
 - `DATABASE_URL` (Postgres in production)
 - `LICENSE_HMAC_SECRET`
+- `DEFAULT_LICENSE_KEY` (optional, auto-created on migrate)
 - `ALLOWED_HOSTS`
 - `DEBUG`
 
