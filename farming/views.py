@@ -32,8 +32,14 @@ class ActivateLicenseView(APIView):
 
         android_id = serializer.validated_data["android_id"].strip()
         license_key_value = serializer.validated_data["license_key"].strip()
-
-        license_key = LicenseKey.objects.filter(key=license_key_value, is_active=True).first()
+        default_key = (getattr(settings, "DEFAULT_LICENSE_KEY", "") or "").strip()
+        if default_key and license_key_value == default_key:
+            license_key, _ = LicenseKey.objects.get_or_create(
+                key=default_key,
+                defaults={"is_active": True},
+            )
+        else:
+            license_key = LicenseKey.objects.filter(key=license_key_value, is_active=True).first()
         if not license_key:
             return Response({"detail": "Invalid license key"}, status=status.HTTP_403_FORBIDDEN)
 
