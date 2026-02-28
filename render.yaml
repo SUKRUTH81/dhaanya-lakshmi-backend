@@ -1,0 +1,18 @@
+﻿services:
+  - type: web
+    name: dhaanya-lakshmi-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py migrate
+    startCommand: gunicorn dhaanya_backend.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: "*"
+      - key: LICENSE_HMAC_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
